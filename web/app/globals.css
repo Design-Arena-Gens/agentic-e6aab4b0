@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f1eb;
+  --foreground: #1f2a1c;
+  --color-primary: #3b6f58;
+  --color-secondary: #86b8b1;
+  --color-accent: #4fa3c4;
+  --color-muted: #fff8ef;
+  --color-border: #dbcbb9;
+  --shadow-soft: 0 20px 45px rgba(59, 111, 88, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --font-sans: var(--font-open-sans, "Open Sans", system-ui, sans-serif);
+  --font-heading: var(--font-lato, "Lato", system-ui, sans-serif);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #12201a;
+    --foreground: #f5faf8;
+    --color-muted: #1c2f27;
+    --color-border: rgba(255, 255, 255, 0.12);
+    --shadow-soft: 0 20px 45px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-[color:var(--color-background)] text-[color:var(--color-foreground)] antialiased;
+    font-family: var(--font-open-sans, "Open Sans", system-ui, sans-serif);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-lato, "Lato", system-ui, sans-serif);
+    @apply tracking-tight text-balance text-[color:var(--color-foreground)];
+  }
+
+  a {
+    @apply text-[color:var(--color-primary)] transition-colors duration-200;
+  }
+
+  a:hover,
+  a:focus-visible {
+    @apply text-[color:var(--color-accent)];
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-[color:var(--color-primary)] px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[color:var(--color-accent)] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)];
+  }
+
+  .card-surface {
+    @apply rounded-3xl bg-white/92 p-8 shadow-[var(--shadow-soft)] ring-1 ring-[color:var(--color-border)]/60 backdrop-blur-sm;
+  }
+
+  .section-padding {
+    @apply px-4 py-16 sm:px-8 sm:py-24 lg:px-16;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
